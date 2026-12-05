@@ -22,7 +22,8 @@ def create_app(test_config=None):
     app.teardown_appcontext(close_db)
     app.jinja_env.filters["duration"] = format_duration
 
-    from .views import auth
+    from .views import auth, find
 
     app.register_blueprint(auth.bp)
+    app.register_blueprint(find.bp)
     return app

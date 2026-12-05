@@ -1,0 +1,56 @@
+{% extends "base.html" %}
+{% block title %}Availability · Lab &amp; Room Booking{% endblock %}
+{% block content %}
+<div class="page-head">
+  <div>
+    <h1>Availability</h1>
+    <p class="muted">Pick a day. Click a green hour to book it.</p>
+  </div>
+</div>
+<div class="card toolbar">
+  <div class="quick-days">
+    {% for d in quick_days %}
+      <a class="day-chip {{ 'active' if d.isoformat() == day }}" href="{{ url_for('find.availability', date=d.isoformat(), type=kind or '') }}">
+        <small>{{ 'Today' if loop.first else d.strftime('%a') }}</small><strong>{{ d.day }}</strong>
+      </a>
+    {% endfor %}
+  </div>
+  <form class="filters" method="get">
+    <label>Day <input type="date" name="date" value="{{ day }}" min="{{ today }}"></label>
+    <label>Type
+      <select name="type">
+        <option value="">All</option>
+        {% for key, label in types.items() %}
+        <option value="{{ key }}" {{ 'selected' if kind == key }}>{{ label }}</option>
+        {% endfor %}
+      </select>
+    </label>
+    <button class="primary" type="submit">Show</button>
+  </form>
+</div>
+{% if error %}
+  <div class="flash error" role="alert"><span class="flash-icon" aria-hidden="true">!</span><span>{{ error }}</span></div>
+{% else %}
+<div class="legend">
+  <span><i class="dot free"></i>Free</span><span><i class="dot busy"></i>Busy</span>
+  <span><i class="dot blocked"></i>Lecture / maintenance</span><span><i class="dot out"></i>Out of service</span>
+</div>
+<div class="grid-wrap card">
+<table class="grid">
+  <thead><tr><th class="sticky">Resource</th>{% for h in hours %}<th>{{ '%02d' % h }}:00</th>{% endfor %}</tr></thead>
+  <tbody>
+  {% for row in rows %}
+    <tr>
+      <th class="sticky">{{ row.resource['name'] }}</th>
+      {% for hour, state in row.cells %}
+        <td class="cell {{ state[0] }}" title="{{ state[2] }}">
+          {{ state[1] }}
+        </td>
+      {% endfor %}
+    </tr>
+  {% endfor %}
+  </tbody>
+</table>
+</div>
+{% endif %}
+{% endblock %}
