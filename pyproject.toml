@@ -1,0 +1,21 @@
+[project]
+name = "lab-room-booking"
+version = "1.0.0"
+requires-python = ">=3.10"
+
+[tool.pytest.ini_options]
+pythonpath = [".", "tests"]
+testpaths = ["tests"]
+
+[tool.coverage.run]
+source = ["lrb"]
+
+[tool.ruff]
+line-length = 100
+target-version = "py310"
+
+[tool.ruff.lint]
+select = ["E", "F", "I", "B", "N", "SIM", "C90", "ARG"]
+
+[tool.ruff.lint.mccabe]
+max-complexity = 8
