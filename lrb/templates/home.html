@@ -39,4 +39,9 @@
   </div>
 </div>
 
+<h2 class="section-title">What do you want to do?</h2>
+<div class="tiles">
+  <a class="tile" href="{{ url_for('find.availability') }}"><span class="tile-icon" aria-hidden="true">🗓️</span><strong>Find a free slot</strong><span>See which rooms, PCs and kits are free on a day</span></a>
+  <a class="tile" href="{{ url_for('find.catalogue') }}"><span class="tile-icon" aria-hidden="true">📚</span><strong>Catalogue</strong><span>Everything you can book</span></a>
+</div>
 {% endblock %}
