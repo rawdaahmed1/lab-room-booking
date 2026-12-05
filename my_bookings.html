@@ -1,0 +1,38 @@
+{% extends "base.html" %}
+{% block title %}My bookings · Lab &amp; Room Booking{% endblock %}
+{% block content %}
+<div class="page-head">
+  <div>
+    <h1>My bookings</h1>
+    <p class="muted">Cancel a booking you no longer need so others can use it.</p>
+  </div>
+  <a class="button" href="{{ url_for('find.availability') }}">+ New booking</a>
+</div>
+<section class="card">
+  <h2>Upcoming</h2>
+  {% if upcoming %}
+  <ul class="booking-list">
+    {% for b in upcoming %}
+    <li>
+      <div class="date-badge"><small>{{ b['day'][5:7] }}/{{ b['day'][8:10] }}</small></div>
+      <div class="booking-info"><strong>{{ b['resource_name'] }}</strong><span class="muted">{{ b['day'] }} · {{ b['start'] }}–{{ b['end'] }}</span></div>
+      <form method="post" action="{{ url_for('bookings.cancel_booking', booking_id=b['id']) }}">
+        <button class="small danger" type="submit">Cancel</button>
+      </form>
+    </li>
+    {% endfor %}
+  </ul>
+  {% else %}<p class="empty">No upcoming bookings. <a href="{{ url_for('find.availability') }}">Find a free slot</a>.</p>{% endif %}
+</section>
+{% if other %}
+<section class="card">
+  <h2>Past and cancelled</h2>
+  <table class="list">
+    <tr><th>Resource</th><th>Day</th><th>Time</th><th>Status</th></tr>
+    {% for b in other %}
+    <tr class="muted"><td>{{ b['resource_name'] }}</td><td>{{ b['day'] }}</td><td>{{ b['start'] }}–{{ b['end'] }}</td><td><span class="badge grey">{{ b['status'] }}</span></td></tr>
+    {% endfor %}
+  </table>
+</section>
+{% endif %}
+{% endblock %}

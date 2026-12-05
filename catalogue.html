@@ -1,0 +1,35 @@
+{% extends "base.html" %}
+{% block title %}Catalogue · Lab &amp; Room Booking{% endblock %}
+{% block content %}
+{% set icons = {'Rooms': '🚪', 'Lab PCs': '💻', 'Hardware kits': '🔌'} %}
+<div class="page-head">
+  <div>
+    <h1>Catalogue</h1>
+    <p class="muted">Everything students can book, grouped by type.</p>
+  </div>
+</div>
+{% for label, items in groups %}
+<section class="group">
+  <h2 class="section-title"><span aria-hidden="true">{{ icons[label] }}</span> {{ label }} <span class="count">{{ items|length }}</span></h2>
+  <div class="cards">
+    {% for r in items %}
+    <article class="item {{ 'out' if r['status'] == 'out_of_service' }}">
+      <div class="item-body">
+        <strong>{{ r['name'] }}</strong>
+        <span class="muted">📍 {{ r['location'] }}</span>
+        <span class="muted small-text">{{ r['details'] }}</span>
+      </div>
+      <div class="item-foot">
+        {% if r['status'] == 'out_of_service' %}
+          <span class="badge grey">Out of service</span>
+        {% else %}
+          <span class="badge green">Available</span>
+          <a class="button small" href="{{ url_for('bookings.book', resource_id=r['id']) }}">Book</a>
+        {% endif %}
+      </div>
+    </article>
+    {% endfor %}
+  </div>
+</section>
+{% endfor %}
+{% endblock %}
