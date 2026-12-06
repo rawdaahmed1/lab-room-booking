@@ -112,11 +112,3 @@ def test_cancel_from_my_bookings(student):
     response = student.post("/bookings/1/cancel", follow_redirects=True)
     assert b"Booking cancelled" in response.data and b"Past and cancelled" in response.data
     assert b"already cancelled" in student.post("/bookings/1/cancel", follow_redirects=True).data
-
-
-def test_home_shows_hours_used_today_and_next_bookings(student):
-    today = date.today().isoformat()
-    post_booking(student, 4, "08:00", "09:00", day=today)
-    page = student.get("/").get_data(as_text=True)
-    assert "1 hour left of 2 hours" in page
-    assert "Project Room 4" in page

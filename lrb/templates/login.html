@@ -1,40 +1,22 @@
 {% extends "base.html" %}
 {% block title %}Log in · Lab &amp; Room Booking{% endblock %}
 {% block content %}
-<section class="login">
-  <div class="login-intro">
-    <h1>Book rooms, lab PCs and kits in seconds</h1>
-    <p>See what is free, book a slot, and never find another team in your room again.</p>
-    <ul class="checks">
-      <li>No double bookings</li>
-      <li>Fair use: 2 hours per student per day</li>
-      <li>Lectures and maintenance always shown</li>
-    </ul>
-  </div>
-  <div class="card login-card">
-    <h2>Log in</h2>
-    <form method="post">
-      <label>Username <input id="username" name="username" autocomplete="username" required></label>
-      <label>Password <input id="password" name="password" type="password" autocomplete="current-password" required></label>
-      <button class="primary wide" type="submit">Log in</button>
-    </form>
-    <div class="demo">
-      <p class="muted">Demo accounts. Click one to fill the form.</p>
-      <div class="chips">
-        <button type="button" class="chip" data-user="student1" data-pass="student123">Student · student1</button>
-        <button type="button" class="chip" data-user="student2" data-pass="student123">Student · student2</button>
-        <button type="button" class="chip" data-user="ta1" data-pass="ta123">TA · ta1</button>
-        <button type="button" class="chip" data-user="admin" data-pass="admin123">Admin · admin</button>
-      </div>
-    </div>
-  </div>
+<section class="card narrow">
+  <h1>Log in</h1>
+  <form method="post">
+    <label>Username <input name="username" autocomplete="username" required></label>
+    <label>Password <input name="password" type="password" autocomplete="current-password" required></label>
+    <button type="submit">Log in</button>
+  </form>
+  <details class="demo">
+    <summary>Demo accounts</summary>
+    <table>
+      <tr><th>Role</th><th>Username</th><th>Password</th></tr>
+      <tr><td>Student</td><td>student1</td><td>student123</td></tr>
+      <tr><td>Student</td><td>student2</td><td>student123</td></tr>
+      <tr><td>Teaching assistant</td><td>ta1</td><td>ta123</td></tr>
+      <tr><td>Lab admin</td><td>admin</td><td>admin123</td></tr>
+    </table>
+  </details>
 </section>
-<script>
-  document.querySelectorAll(".chip").forEach(function (chip) {
-    chip.addEventListener("click", function () {
-      document.getElementById("username").value = chip.dataset.user;
-      document.getElementById("password").value = chip.dataset.pass;
-    });
-  });
-</script>
 {% endblock %}

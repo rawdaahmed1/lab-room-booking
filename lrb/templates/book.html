@@ -1,0 +1,24 @@
+{% extends "base.html" %}
+{% block title %}Book · Lab &amp; Room Booking{% endblock %}
+{% block content %}
+<section class="card narrow">
+  <h1>Book a slot</h1>
+  <form method="post">
+    <label>Resource
+      <select name="resource_id" required>
+        <option value="">Choose…</option>
+        {% for r in resources %}
+        <option value="{{ r['id'] }}" {{ 'selected' if values.resource_id == r['id']|string }}>{{ r['name'] }}</option>
+        {% endfor %}
+      </select>
+    </label>
+    <label>Day <input type="date" name="date" value="{{ values.date }}" min="{{ today }}" required></label>
+    <div class="row">
+      <label>Start <input type="time" name="start" value="{{ values.start }}" step="900" required></label>
+      <label>End <input type="time" name="end" value="{{ values.end }}" step="900" required></label>
+    </div>
+    <p class="muted">Open 08:00–20:00. Students can book up to 2 hours per day.</p>
+    <button type="submit">Book</button>
+  </form>
+</section>
+{% endblock %}

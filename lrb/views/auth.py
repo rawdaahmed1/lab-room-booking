@@ -1,6 +1,5 @@
 """E3 Account: log in, log out, home page, and the access-control decorators."""
 
-from datetime import date
 from functools import wraps
 
 from flask import (
@@ -17,7 +16,6 @@ from flask import (
 from werkzeug.security import check_password_hash
 
 from .. import repository as repo
-from ..booking import MAX_STUDENT_MINUTES_PER_DAY
 from ..db import get_db
 
 bp = Blueprint("auth", __name__)
@@ -61,21 +59,7 @@ def health():
 @bp.route("/")
 @login_required
 def home():
-    """Dashboard: hours used today and the next bookings of the logged-in user."""
-    conn = get_db()
-    today = date.today()
-    upcoming = [
-        b
-        for b in repo.bookings_for_user(conn, g.user["id"])
-        if b["status"] == "active" and b["day"] >= today.isoformat()
-    ]
-    return render_template(
-        "home.html",
-        upcoming=upcoming[:3],
-        upcoming_count=len(upcoming),
-        used_today=repo.minutes_booked_by_user(conn, g.user["id"], today),
-        daily_limit=MAX_STUDENT_MINUTES_PER_DAY,
-    )
+    return render_template("home.html")
 
 
 @bp.route("/login", methods=["GET", "POST"])

@@ -4,37 +4,29 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>{% block title %}Lab &amp; Room Booking{% endblock %}</title>
-  <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap">
   <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
 </head>
 <body>
   <header class="topbar">
-    <a class="brand" href="{{ url_for('auth.home') }}">
-      <span class="logo" aria-hidden="true">LR</span>
-      <span>Lab &amp; Room Booking</span>
-    </a>
+    <a class="brand" href="{{ url_for('auth.home') }}">Lab &amp; Room Booking</a>
     {% if g.user %}
-    <nav class="nav">
-      <a href="{{ url_for('find.availability') }}" class="{{ 'active' if request.endpoint == 'find.availability' }}">Availability</a>
-      <a href="{{ url_for('find.catalogue') }}" class="{{ 'active' if request.endpoint == 'find.catalogue' }}">Catalogue</a>
+    <nav>
+      <a href="{{ url_for('find.availability') }}">Availability</a>
+      <a href="{{ url_for('find.catalogue') }}">Catalogue</a>
+      <a href="{{ url_for('bookings.book') }}">Book</a>
+      <a href="{{ url_for('bookings.my_bookings') }}">My bookings</a>
+      {% if g.user['role'] == 'admin' %}<a href="{{ url_for('admin.dashboard') }}">Admin</a>{% endif %}
+      <span class="who">{{ g.user['full_name'] }} · {{ g.user['role'] }}</span>
+      <a href="{{ url_for('auth.logout') }}">Log out</a>
     </nav>
-    <div class="user">
-      <span class="avatar" aria-hidden="true">{{ g.user['full_name'][0] }}</span>
-      <span class="user-text"><strong>{{ g.user['full_name'] }}</strong><small>{{ g.user['role'] }}</small></span>
-      <a class="logout" href="{{ url_for('auth.logout') }}">Log out</a>
-    </div>
     {% endif %}
   </header>
   <main>
     {% for category, message in get_flashed_messages(with_categories=true) %}
-      <div class="flash {{ category }}" role="alert">
-        <span class="flash-icon" aria-hidden="true">{{ '✓' if category == 'success' else '!' }}</span>
-        <span>{{ message }}</span>
-      </div>
+      <div class="flash {{ category }}" role="alert">{{ message }}</div>
     {% endfor %}
     {% block content %}{% endblock %}
   </main>
-  <footer>Egyptian Chinese University · SET 312 Agile Software Engineering · v{{ config['APP_VERSION'] }}</footer>
+  <footer>ECU · SET 312 Agile Software Engineering · v{{ config['APP_VERSION'] }}</footer>
 </body>
 </html>
