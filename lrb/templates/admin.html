@@ -1,0 +1,78 @@
+{% extends "base.html" %}
+{% block title %}Admin · Lab &amp; Room Booking{% endblock %}
+{% block content %}
+<h1>Admin</h1>
+<div class="two-col">
+<section class="card">
+  <h2>Block a slot</h2>
+  <p class="muted">For lectures or maintenance. Bookings in that slot are cancelled.</p>
+  <form method="post" action="{{ url_for('admin.block_slot') }}">
+    <label>Resource
+      <select name="resource_id" required>
+        {% for r in resources %}<option value="{{ r['id'] }}">{{ r['name'] }}</option>{% endfor %}
+      </select>
+    </label>
+    <label>Day <input type="date" name="date" value="{{ today }}" min="{{ today }}" required></label>
+    <div class="row">
+      <label>Start <input type="time" name="start" step="900" required></label>
+      <label>End <input type="time" name="end" step="900" required></label>
+    </div>
+    <label>Reason <input name="reason" placeholder="Lecture" required></label>
+    <button type="submit">Block slot</button>
+  </form>
+</section>
+<section class="card">
+  <h2>Add a resource</h2>
+  <form method="post" action="{{ url_for('admin.add_resource') }}">
+    <label>Name <input name="name" required></label>
+    <label>Type
+      <select name="type">{% for key, label in types.items() %}<option value="{{ key }}">{{ label }}</option>{% endfor %}</select>
+    </label>
+    <label>Location <input name="location" required></label>
+    <label>Details <input name="details" placeholder="Capacity, software or kit contents"></label>
+    <button type="submit">Add</button>
+  </form>
+</section>
+</div>
+<section class="card">
+  <h2>Resources</h2>
+  <table class="list">
+    <tr><th>Name</th><th>Type</th><th>Location</th><th>Status</th><th></th></tr>
+    {% for r in resources %}
+    <tr>
+      <td>{{ r['name'] }}</td><td>{{ types[r['type']] }}</td><td>{{ r['location'] }}</td>
+      <td>{{ 'Out of service' if r['status'] == 'out_of_service' else 'Active' }}</td>
+      <td>
+        <form method="post" action="{{ url_for('admin.change_status', resource_id=r['id']) }}">
+          {% if r['status'] == 'out_of_service' %}
+            <input type="hidden" name="status" value="active"><button class="small" type="submit">Back in service</button>
+          {% else %}
+            <input type="hidden" name="status" value="out_of_service"><button class="small danger" type="submit">Out of service</button>
+          {% endif %}
+        </form>
+      </td>
+    </tr>
+    {% endfor %}
+  </table>
+</section>
+<section class="card">
+  <h2>Bookings on {{ day }}</h2>
+  <form class="filters" method="get"><input type="date" name="date" value="{{ day }}"><button type="submit">Show</button></form>
+  {% if bookings %}
+  <table class="list">
+    <tr><th>Resource</th><th>Time</th><th>Booked by</th><th></th></tr>
+    {% for b in bookings %}
+    <tr>
+      <td>{{ b['resource_name'] }}</td><td>{{ b['start'] }}–{{ b['end'] }}</td><td>{{ b['full_name'] }}</td>
+      <td>
+        <form method="post" action="{{ url_for('bookings.cancel_booking', booking_id=b['id']) }}">
+          <input type="hidden" name="next" value="{{ url_for('admin.dashboard', date=day) }}">
+          <button class="small danger" type="submit">Cancel</button>
+        </form>
+      </td>
+    </tr>
+    {% endfor %}
+  </table>
+  {% else %}<p class="muted">No bookings on this day.</p>{% endif %}
+</section>
+{% endblock %}

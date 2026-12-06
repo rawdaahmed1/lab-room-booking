@@ -1,6 +1,6 @@
 """E1 Find a Resource: catalogue and availability pages."""
 
-from datetime import date, timedelta
+from datetime import date
 
 from flask import Blueprint, render_template, request
 
@@ -44,5 +44,4 @@ def availability():
         hours=hours_of_day(),
         types=RESOURCE_TYPES,
         today=date.today().isoformat(),
-        quick_days=[date.today() + timedelta(days=n) for n in range(7)],
     )

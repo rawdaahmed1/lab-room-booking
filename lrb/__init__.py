@@ -4,7 +4,6 @@ import os
 
 from flask import Flask
 
-from .booking import format_duration
 from .db import close_db, create_database
 
 
@@ -20,10 +19,11 @@ def create_app(test_config=None):
 
     create_database(app.config["DATABASE"])
     app.teardown_appcontext(close_db)
-    app.jinja_env.filters["duration"] = format_duration
 
-    from .views import auth, find
+    from .views import admin, auth, bookings, find
 
     app.register_blueprint(auth.bp)
     app.register_blueprint(find.bp)
+    app.register_blueprint(bookings.bp)
+    app.register_blueprint(admin.bp)
     return app

@@ -1,0 +1,40 @@
+name: CI
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+    branches: [main]
+
+jobs:
+  test:
+    name: Lint, tests and Gherkin
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+          cache: pip
+      - name: Install dependencies
+        run: pip install -r requirements-dev.txt
+      - name: Lint (Ruff)
+        run: ruff check .
+      - name: Unit and integration tests (coverage must be 80% or more)
+        run: pytest --cov=lrb --cov-report=term-missing --cov-fail-under=80
+      - name: Gherkin scenarios (behave)
+        run: behave
+
+  docker:
+    name: Docker build
+    needs: test
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Build the image
+        run: docker build -t lab-room-booking .
+      - name: Smoke test the container
+        run: |
+          docker run -d -p 8000:8000 --name app lab-room-booking
+          sleep 5
+          curl --fail http://localhost:8000/health

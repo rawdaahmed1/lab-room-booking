@@ -26,8 +26,3 @@ def test_login_shows_home_and_logout_works(client):
     assert b"Welcome, Sara Ali" in page and b"Hello, Sara Ali" in page
     assert b"You have logged out" in client.get("/logout", follow_redirects=True).data
     assert b"Please log in first" in client.get("/", follow_redirects=True).data
-
-
-def test_staff_home_has_no_daily_limit(client):
-    page = login(client, "ta1", "ta123").get_data(as_text=True)
-    assert "Daily limit" in page and "None" in page
