@@ -12,12 +12,12 @@ without double-booking.
 
 ## Team
 
-| Student ID | Name | Role Sprints 1–2 | Role Sprints 3–4 | Delivered |
-|---|---|---|---|---|
-| | Youssef | | | Booking rules (LRB-4, LRB-5), login (LRB-7), CI/CD |
-| | Rawda | | | E1 Find a Resource (LRB-1, LRB-2) |
-| | Peter | | | E2 Book a Slot + E3 My Bookings (LRB-3, LRB-8, LRB-9) |
-| | Abdelrahmen | | | E4 Admin Control (LRB-6, LRB-10, LRB-11), docs |
+| Student ID | Name | Role Sprints 1–2 | Role Sprints 3–4 |
+|---|---|---|---|
+| | | | |
+| | | | |
+| | | | |
+| | | | |
 
 PO and SM were rotated at the start of Sprint 3.
 
