@@ -5,7 +5,7 @@ without double-booking.
 
 | | |
 |---|---|
-| **Live app** | `https://<your-app>.onrender.com` |
+| **Live app** | https://lab-room-booking-production.up.railway.app |
 | **Jira board** | `https://<your-site>.atlassian.net/jira/software/projects/<KEY>/boards/<id>` |
 | **Course** | SET 312 Agile Software Engineering · ECU · Dr Cherry Aly |
 | **Release** | `v1.0` |
